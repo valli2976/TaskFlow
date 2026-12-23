@@ -1,47 +1,208 @@
-# TaskFlow — Full-Stack Mobile Task Manager
+# TaskFlow – Mobile Task Management App
 
-React Native + TypeScript mobile client with a FastAPI REST backend and PostgreSQL database.
+\<p align="center">   \<strong>Plan smarter. Stay organized. Get things done.\</strong> \</p>
+
+\<p align="center">   A full-stack mobile task management application built with React Native, Expo, TypeScript and FastAPI. \</p>
+
+\<p align="center">   ![React Native]\([https://img.shields.io/badge/React_Native-2025-blue](https://img.shields.io/badge/React_Native-2025-blue))   ![Expo]\([https://img.shields.io/badge/Expo-SDK_53-black](https://img.shields.io/badge/Expo-SDK_53-black))   ![TypeScript]\([https://img.shields.io/badge/TypeScript-5.8-blue](https://img.shields.io/badge/TypeScript-5.8-blue))   ![Python]\([https://img.shields.io/badge/Python-3.12-yellow](https://img.shields.io/badge/Python-3.12-yellow))   ![FastAPI]\([https://img.shields.io/badge/FastAPI-Backend-green](https://img.shields.io/badge/FastAPI-Backend-green))   ![License]\([https://img.shields.io/badge/License-MIT-green](https://img.shields.io/badge/License-MIT-green)) \</p>
+
+---
+
+## Overview
+
+TaskFlow is a mobile task management application that helps users organize their daily activities, manage priorities, track deadlines and monitor task completion.
+
+The application combines a React Native mobile frontend with a Python FastAPI backend and database integration.
 
 ## Features
-- Register, sign in and log out (JWT)
-- Create, edit, complete and delete tasks
-- Priority and due dates
-- Search and filters (All, Pending, Done, High)
-- Pull to refresh
 
-## Demo
-- Live demo: Add your deployed URL after deployment.
-- Demo video: Add a screen-recording URL after recording the working app.
+- **User Authentication:** Account registration, login and logout using JWT authentication.
+- **Task Management:** Create, view, edit and delete tasks.
+- **Priority Management:** Categorize tasks as Low, Medium or High.
+- **Due Dates:** Assign deadlines to individual tasks.
+- **Task Status:** Track Pending and Completed tasks.
+- **Search:** Find tasks using their titles.
+- **Filters:** Filter tasks by All, Pending, Done and High priority.
+- **Dashboard:** View total, pending and completed task statistics.
 
-## Screenshots
-Add real device/simulator screenshots to `docs/screenshots/`. See its README.
+## Technology Stack
 
-## Run backend
+| Component            | Technologies                      |
+| -------------------- | --------------------------------- |
+| Mobile Frontend      | React Native, Expo                |
+| Programming Language | TypeScript                        |
+| Backend              | Python, FastAPI                   |
+| API Communication    | REST API, Axios                   |
+| Authentication       | JWT                               |
+| Database Layer       | SQLAlchemy                        |
+| Database             | SQLite / PostgreSQL configuration |
+| State Management     | Zustand                           |
+| Development Tools    | Git, GitHub, VS Code              |
+
+## Application Screenshots
+
+Add actual application screenshots in `docs/screenshots/`.
+
+| Screen       | Screenshot                         |
+| ------------ | ---------------------------------- |
+| Login        | `docs/screenshots/login.png`       |
+| Registration | `docs/screenshots/register.png`    |
+| Dashboard    | `docs/screenshots/dashboard.png`   |
+| Task List    | `docs/screenshots/tasks.png`       |
+| Create Task  | `docs/screenshots/create-task.png` |
+| Edit Task    | `docs/screenshots/edit-task.png`   |
+
+## System Architecture
+
+```text
+       React Native Mobile App
+                 |
+                 v
+          Axios / REST API
+                 |
+                 v
+           FastAPI Backend
+                 |
+          JWT Authentication
+                 |
+                 v
+          SQLAlchemy ORM
+                 |
+                 v
+             Database
+```
+
+## Project Structure
+
+```text
+TaskFlow/
+│
+├── backend/
+│   ├── app/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── mobile/
+│   ├── app/
+│   ├── services/
+│   ├── store/
+│   ├── types/
+│   └── package.json
+│
+├── docs/
+│   ├── screenshots/
+│   ├── architecture.md
+│   ├── api-documentation.md
+│   └── future-improvements.md
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/valli2976/TaskFlow.git
+cd TaskFlow
+```
+
+### 2. Start the Backend
+
 ```bash
 cd backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+
+python -m venv venv
+```
+
+Activate the virtual environment:
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start FastAPI:
+
+```bash
 uvicorn app.main:app --reload --host 0.0.0.0
 ```
-API docs: http://localhost:8000/docs
 
-## Run mobile
+Backend API documentation:
+
+`http://localhost:8000/docs`
+
+### 3. Start the Mobile Application
+
+Open another terminal:
+
 ```bash
 cd mobile
+
 npm install
+
 npx expo start
 ```
-Create `mobile/.env` based on `.env.example`. Use `http://10.0.2.2:8000` for Android emulator, `http://localhost:8000` for iOS simulator, or your computer's LAN IP for a physical phone.
 
-## Tests
-From `backend/`, install requirements and run `pytest`.
+Configure `mobile/.env` with the backend API URL before launching the application.
 
-## Documentation
-See `docs/architecture.md`, `docs/er-diagram.md`, `docs/api-documentation.md`, and `docs/future-improvements.md`.
+For a physical Android device, use your computer's reachable network IP address. For an Android emulator, use `10.0.2.2` to access the host machine.
 
-## Limitations
-A learning project, not production-ready. No offline sync or hosted demo yet.
+## API Functionality
 
-If you ran an older version, delete `backend/taskflow.db` first (this erases its data). With Docker, `docker compose down -v` does the same for PostgreSQL.
+| Method | Endpoint         | Description              |
+| ------ | ---------------- | ------------------------ |
+| POST   | `/auth/register` | Register a user          |
+| POST   | `/auth/login`    | Authenticate a user      |
+| GET    | `/auth/me`       | Get current user         |
+| GET    | `/tasks`         | Retrieve tasks           |
+| POST   | `/tasks`         | Create a task            |
+| PATCH  | `/tasks/{id}`    | Update a task            |
+| DELETE | `/tasks/{id}`    | Delete a task            |
+| GET    | `/dashboard`     | Retrieve task statistics |
+
+## Testing
+
+Run backend tests from the backend directory:
+
+```bash
+pytest
+```
+
+## Demo
+
+- GitHub Repository: [https://github.com/valli2976/TaskFlow](https://github.com/valli2976/TaskFlow)
+- Live Backend: To be deployed
+- API Documentation: Available locally during development
+- Android APK: To be generated
+- Demo Video: To be added
+
+## Future Enhancements
+
+- Offline task synchronization
+- Push notifications and reminders
+- Calendar integration
+- Advanced task analytics
+- Cloud deployment
+- Improved accessibility and UI experience
+
+## Project Status
+
+Core mobile application functionality has been implemented and tested locally.
+
+Production hosting, public APK distribution and additional enhancements are planned.
+
+---
+
+**Built with React Native, FastAPI and Python.**
+
