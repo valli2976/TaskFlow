@@ -6,6 +6,6 @@ Capture real screenshots from the running app and place them here:
 - register.png
 - task-list.png
 - create-task.png
-- edit-task.png
+- create-task-dashboard.png
 
 Do not use mockups as proof of implemented functionality.
