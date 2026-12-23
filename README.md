@@ -43,14 +43,21 @@ The application combines a React Native mobile frontend with a Python FastAPI ba
 
 Add actual application screenshots in `docs/screenshots/`.
 
-| Screen       | Screenshot                         |
-| ------------ | ---------------------------------- |
-| Login        | `docs/screenshots/login.png`       |
-| Registration | `docs/screenshots/register.png`    |
-| Dashboard    | `docs/screenshots/dashboard.png`   |
-| Task List    | `docs/screenshots/tasks.png`       |
-| Create Task  | `docs/screenshots/create-task.png` |
-| Edit Task    | `docs/screenshots/edit-task.png`   |
+
+## Application Screenshots
+
+### Login Screen
+![Login Screen](login%20page.jpg)
+
+### Task List
+![Task List](task%20list.jpg)
+
+### Create Task
+![Create Task](create%20task.jpg)
+
+### Task Dashboard
+![Task Dashboard](create%20task%20dashboard.jpg)
+
 
 ## System Architecture
 
