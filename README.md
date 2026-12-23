@@ -41,22 +41,17 @@ The application combines a React Native mobile frontend with a Python FastAPI ba
 
 ## Application Screenshots
 
-Add actual application screenshots in `docs/screenshots/`.
-
-
-## Application Screenshots
-
-### Login Screen
+### 1. Login Screen
 ![Login Screen](login%20page.jpg)
 
-### Task List
-![Task List](task%20list.jpg)
-
-### Create Task
+### 2. Create Task
 ![Create Task](create%20task.jpg)
 
-### Task Dashboard
+### 3. Task Dashboard
 ![Task Dashboard](create%20task%20dashboard.jpg)
+
+### 4. Task List
+![Task List](task%20list.jpg)
 
 
 ## System Architecture
