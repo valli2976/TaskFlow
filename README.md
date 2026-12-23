@@ -1,10 +1,8 @@
 # TaskFlow – Mobile Task Management App
 
-\<p align="center">   \<strong>Plan smarter. Stay organized. Get things done.\</strong> \</p>
+**Plan smarter. Stay organized. Get things done.**
 
-\<p align="center">   A full-stack mobile task management application built with React Native, Expo, TypeScript and FastAPI. \</p>
-
-\<p align="center">   ![React Native]\([https://img.shields.io/badge/React_Native-2025-blue](https://img.shields.io/badge/React_Native-2025-blue))   ![Expo]\([https://img.shields.io/badge/Expo-SDK_53-black](https://img.shields.io/badge/Expo-SDK_53-black))   ![TypeScript]\([https://img.shields.io/badge/TypeScript-5.8-blue](https://img.shields.io/badge/TypeScript-5.8-blue))   ![Python]\([https://img.shields.io/badge/Python-3.12-yellow](https://img.shields.io/badge/Python-3.12-yellow))   ![FastAPI]\([https://img.shields.io/badge/FastAPI-Backend-green](https://img.shields.io/badge/FastAPI-Backend-green))   ![License]\([https://img.shields.io/badge/License-MIT-green](https://img.shields.io/badge/License-MIT-green)) \</p>
+A full-stack mobile task management app built with React Native, Expo SDK 53, TypeScript and FastAPI.
 
 ---
 
@@ -42,16 +40,16 @@ The application combines a React Native mobile frontend with a Python FastAPI ba
 ## Application Screenshots
 
 ### 1. Login Screen
-![Login Screen](login%20page.jpg)
+![Login Screen](docs/screenshots/login%20page.jpg)
 
 ### 2. Create Task
-![Create Task](create%20task.jpg)
+![Create Task](docs/screenshots/create%20task.jpg)
 
 ### 3. Task Dashboard
-![Task Dashboard](create%20task%20dashboard.jpg)
+![Task Dashboard](docs/screenshots/create%20task%20dashboard.jpg)
 
 ### 4. Task List
-![Task List](task%20list.jpg)
+![Task List](docs/screenshots/task%20list.jpg)
 
 
 ## System Architecture
@@ -153,8 +151,12 @@ cd mobile
 
 npm install
 
+npx expo install react-native
+
 npx expo start
 ```
+
+Expo Go on your phone must support SDK 53.
 
 Configure `mobile/.env` with the backend API URL before launching the application.
 
@@ -207,4 +209,3 @@ Production hosting, public APK distribution and additional enhancements are plan
 ---
 
 **Built with React Native, FastAPI and Python.**
-
