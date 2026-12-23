@@ -5,16 +5,62 @@ import { useTaskStore } from '../store/taskStore';
 import { Task } from '../types';
 import { FILTERS, TaskFilter, filterTasks } from '../utils/filters';
 
-function TaskRow({item,onToggle,onDelete}:{item:Task;onToggle:()=>void;onDelete:()=>void}) {
-  return <View style={s.card}>
-    <Pressable style={{flex:1}} onPress={onToggle}>
-      <Text style={[s.taskTitle,item.completed&&s.done]}>{item.title}</Text>
-      {!!item.description && <Text style={s.desc}>{item.description}</Text>}
-      <Text style={s.meta}>{item.priority.toUpperCase()} · {item.completed?'COMPLETED':'PENDING'}{item.due_date?` · DUE ${item.due_date}`:''}</Text>
-    </Pressable>
-    <Pressable onPress={()=>router.push({pathname:'/edit-task',params:{id:String(item.id)}})}><Text style={s.edit}>Edit</Text></Pressable>
-    <Pressable onPress={()=>Alert.alert('Delete task?',item.title,[{text:'Cancel',style:'cancel'},{text:'Delete',style:'destructive',onPress:onDelete}])}><Text style={s.delete}>Delete</Text></Pressable>
-  </View>;
+function TaskRow({
+  item,
+  onToggle,
+  onDelete,
+}: {
+  item: Task;
+  onToggle: () => void;
+  onDelete: () => void;
+}) {
+  return (
+    <View style={s.card}>
+      <View style={{ flex: 1 }}>
+        <Text style={[s.taskTitle, item.completed && s.done]}>
+          {item.title}
+        </Text>
+
+        {!!item.description && (
+          <Text style={s.desc}>{item.description}</Text>
+        )}
+
+        <Text style={s.meta}>
+          {item.priority.toUpperCase()} ·
+          {item.completed ? ' COMPLETED' : ' PENDING'}
+          {item.due_date ? ` · DUE ${item.due_date}` : ''}
+        </Text>
+
+        <Pressable onPress={onToggle} style={{ marginTop: 12 }}>
+          <Text style={s.edit}>
+            {item.completed ? 'Mark Pending' : 'Mark Done'}
+          </Text>
+        </Pressable>
+      </View>
+
+      <Pressable
+        onPress={() =>
+          router.push({
+            pathname: '/edit-task',
+            params: { id: String(item.id) },
+          })
+        }
+      >
+        <Text style={s.edit}>Edit</Text>
+      </Pressable>
+
+      <Pressable
+        onPress={() =>
+          Alert.alert('Delete task?', item.title, [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Delete', style: 'destructive', onPress: onDelete },
+          ])
+        }
+      >
+        <Text style={s.delete}>Delete</Text>
+      </Pressable>
+    </View>
+  );
 }
 export default function TasksScreen() {
   const {tasks,load,toggle,remove,loading,error}=useTaskStore(); const [query,setQuery]=useState('');
